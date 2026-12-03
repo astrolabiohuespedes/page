@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrolabio Huéspedes · Bariloche — sitio en construcción</title>
+<meta name="description" content="Astrolabio Huéspedes, Almafuerte 3012, San Carlos de Bariloche. Estamos preparando nuestro nuevo sitio. Consultas y reservas por WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Astrolabio Huéspedes · Bariloche">
+<meta property="og:description" content="Estamos preparando nuestro nuevo sitio. Consultas y reservas por WhatsApp.">
+<meta property="og:image" content="img/fachada-nieve.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Figtree:wght@400;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#EDECCF; --nieve:#F8F7EC; --tinta:#1F2012; --laton:#ABA31D;
+    --laton-claro:#DAD69C; --laton-osc:#5F5B10; --monte:#7A7150; --madera:#B4532A;
+    --f-display:"IM Fell English", Georgia, serif;
+    --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-mono:"DM Mono", ui-monospace, Consolas, monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--papel); color:var(--tinta);
+    font-family:var(--f-body); font-size:1.0625rem; line-height:1.6; -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  :focus-visible{outline:2.5px solid var(--madera); outline-offset:3px}
+
+  header{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(1.25rem, 5vw, 2.5rem)}
+  .marca{display:flex; align-items:center; gap:.6rem}
+  .marca img{height:46px; width:auto}
+  .marca-texto{font-family:var(--f-display); font-size:1.45rem; line-height:1}
+  .marca-texto small{display:block; font-family:var(--f-mono); font-size:.6rem; letter-spacing:.26em; text-transform:uppercase; margin-top:.2rem; color:var(--monte)}
+  .idioma{display:flex; border:1.5px solid var(--tinta); border-radius:999px; overflow:hidden}
+  .idioma button{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.1em; background:transparent; color:var(--tinta); border:0; padding:.55rem .62rem; cursor:pointer}
+  .idioma button[aria-pressed="true"]{background:var(--tinta); color:var(--papel)}
+
+  main{flex:1; display:grid; place-items:center; padding:1rem clamp(1.25rem, 5vw, 2.5rem) 4rem}
+  .obra{display:grid; gap:2rem; align-items:center; max-width:1100px; width:100%}
+  .astro{width:min(78vw, 380px); aspect-ratio:1; margin:0 auto}
+  .astro svg{width:100%; height:100%; overflow:visible}
+  .gira{transform-box:view-box; transform-origin:300px 300px; animation:gira 60s linear infinite}
+  .gira-inv{transform-box:view-box; transform-origin:300px 300px; animation:gira 24s linear infinite reverse}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .anillo-texto{font-family:var(--f-mono); font-size:13px; letter-spacing:.32em; fill:var(--tinta); text-transform:uppercase}
+
+  .eyebrow{font-family:var(--f-mono); font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--laton-osc); margin:0 0 1rem; display:flex; align-items:center; gap:.6rem}
+  .eyebrow::before{content:""; width:.55rem; height:.55rem; border:1.5px solid currentColor; border-radius:50%}
+  h1{font-family:var(--f-display); font-weight:400; font-size:clamp(2.5rem, 8vw, 4.4rem); line-height:1.03; margin:0}
+  h1 em{font-style:italic; color:var(--laton-osc)}
+  .texto p.lead{font-size:1.15rem; max-width:32rem; margin:1.2rem 0 1.8rem}
+  .btn{
+    display:inline-flex; align-items:center; gap:.55rem; font-weight:600; text-decoration:none;
+    padding:.95rem 1.5rem; border-radius:999px; border:2px solid var(--tinta); background:var(--tinta); color:var(--papel);
+    transition:background .2s, border-color .2s;
+  }
+  .btn:hover{background:var(--laton-osc); border-color:var(--laton-osc)}
+  .btn svg{width:1.15em; height:1.15em}
+  .datos{list-style:none; margin:2rem 0 0; padding:0; border-top:1.5px solid var(--tinta); max-width:32rem}
+  .datos li{display:grid; grid-template-columns:7rem 1fr; gap:1rem; padding:.8rem 0; border-bottom:1px solid color-mix(in srgb, var(--tinta) 25%, transparent)}
+  .datos span{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc); padding-top:.2rem}
+  .datos a{font-weight:600; text-decoration-color:var(--laton); text-underline-offset:3px}
+
+  footer{background:var(--tinta); color:var(--papel); padding:1.5rem clamp(1.25rem, 5vw, 2.5rem); font-size:.85rem; display:grid; gap:.4rem}
+  footer p{margin:0; opacity:.85}
+  footer a{color:var(--laton-claro)}
+
+  .wa-flotante{
+    position:fixed; right:1rem; bottom:1rem; z-index:50; width:58px; height:58px; border-radius:50%;
+    display:grid; place-items:center; background:#25D366; color:#fff; border:2px solid var(--tinta);
+    box-shadow:0 6px 18px rgba(31,32,18,.25);
+  }
+  .wa-flotante svg{width:30px; height:30px}
+
+  @media (min-width:860px){
+    .obra{grid-template-columns:1fr 1fr; gap:4rem}
+    .astro{width:min(42vw, 500px); order:2}
+    footer{grid-template-columns:1fr auto; padding-right:6rem}
+  }
+  @media (prefers-reduced-motion:reduce){ .gira, .gira-inv{animation:none} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marca">
+    <img src="img/logo-nav.png" alt="" width="57" height="46">
+    <span class="marca-texto">Astrolabio<small>Huéspedes · Bariloche</small></span>
+  </div>
+  <div class="idioma" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+</header>
+
+<main>
+  <div class="obra">
+    <div class="astro" aria-hidden="true">
+      <svg viewBox="0 0 600 600">
+        <defs>
+          <clipPath id="lamina"><circle cx="300" cy="300" r="238"/></clipPath>
+          <path id="arco" d="M300,300 m-282,0 a282,282 0 1,1 564,0 a282,282 0 1,1 -564,0"/>
+        </defs>
+        <g class="gira">
+          <text class="anillo-texto"><textPath href="#arco" textLength="1760" lengthAdjust="spacing" data-i18n="anillo">Astrolabio Huéspedes ✦ Nuevo sitio en preparación ✦ 41° S · 71° O ✦ Bariloche ✦</textPath></text>
+        </g>
+        <circle cx="300" cy="300" r="253.5" fill="none" stroke="#ABA31D" stroke-width="28"/>
+        <g id="marcas" stroke="#1F2012"></g>
+        <circle cx="300" cy="300" r="268" fill="none" stroke="#1F2012" stroke-width="3.5"/>
+        <circle cx="300" cy="300" r="239" fill="none" stroke="#1F2012" stroke-width="2.5"/>
+        <g clip-path="url(#lamina)">
+          <image href="img/fachada-nieve.jpg" x="62" y="62" width="476" height="476" preserveAspectRatio="xMidYMid slice"/>
+          <circle cx="300" cy="300" r="238" fill="#1F2012" opacity=".12"/>
+        </g>
+        <g class="gira-inv">
+          <path d="M300,46 L311,300 L300,554 L289,300 Z" fill="#DAD69C" stroke="#1F2012" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="300" cy="300" r="12" fill="#EDECCF" stroke="#1F2012" stroke-width="3"/>
+          <circle cx="300" cy="300" r="3.6" fill="#1F2012"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="texto">
+      <p class="eyebrow" data-i18n="eyebrow">Sitio en construcción</p>
+      <h1 data-i18n="h1">Estamos ajustando el <em>rumbo</em>.</h1>
+      <p class="lead" data-i18n="lead">Muy pronto vas a poder ver nuestras habitaciones, monoambientes y la casa, y reservar online. Mientras tanto, escribinos por WhatsApp y te respondemos.</p>
+      <a class="btn" id="wa-btn" href="https://wa.me/5492944654272" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+        <span data-i18n="btn">Consultar por WhatsApp</span>
+      </a>
+      <ul class="datos">
+        <li><span data-i18n="dir">Dirección</span>Almafuerte 3012, San Carlos de Bariloche</li>
+        <li><span>WhatsApp</span><a href="https://wa.me/5492944654272" target="_blank" rel="noopener">+54 9 2944 65-4272</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© <span id="anio"></span> Astrolabio Huéspedes · <span id="fecha-hoy"></span></p>
+  <p><span data-i18n="credito">Sitio diseñado por</span> <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener" data-i18n="link">Teo Cicciari — Mirá más referencias y precios</a></p>
+</footer>
+
+<a class="wa-flotante" id="wa-flot" href="https://wa.me/5492944654272" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script>
+(function(){
+  var WA = "5492944654272";
+  /* Marcas de grados del limbo */
+  var g = document.getElementById("marcas"), ns = "http://www.w3.org/2000/svg";
+  for (var i = 0; i < 180; i++){
+    var a = i * 2 * Math.PI / 180, largo = (i % 15 === 0) ? 24 : (i % 5 === 0) ? 15 : 8, r1 = 267, r2 = r1 - largo;
+    var l = document.createElementNS(ns, "line");
+    l.setAttribute("x1", (300 + r1 * Math.sin(a)).toFixed(2)); l.setAttribute("y1", (300 - r1 * Math.cos(a)).toFixed(2));
+    l.setAttribute("x2", (300 + r2 * Math.sin(a)).toFixed(2)); l.setAttribute("y2", (300 - r2 * Math.cos(a)).toFixed(2));
+    l.setAttribute("stroke-width", i % 15 === 0 ? 2.4 : 1.3);
+    g.appendChild(l);
+  }
+
+  var EN = {
+    anillo: "Astrolabio Huéspedes ✦ New website coming soon ✦ 41° S · 71° W ✦ Bariloche ✦",
+    eyebrow: "Website under construction",
+    h1: "We're adjusting our <em>course</em>.",
+    lead: "Very soon you'll be able to see our rooms, studio apartments and the house, and book online. In the meantime, message us on WhatsApp and we'll get back to you.",
+    btn: "Ask on WhatsApp",
+    dir: "Address",
+    credito: "Site designed by",
+    link: "Teo Cicciari — See more work and pricing"
+  };
+  var T = {
+    es: {titulo: "Astrolabio Huéspedes · Bariloche — sitio en construcción", wa: "Hola Astrolabio! Quería hacer una consulta.", locale: "es-AR"},
+    en: {titulo: "Astrolabio Huéspedes · Bariloche — website coming soon", wa: "Hi Astrolabio! I have a question.", locale: "en-US"}
+  };
+  var ES = {};
+  document.querySelectorAll("[data-i18n]").forEach(function(n){ ES[n.getAttribute("data-i18n")] = n.innerHTML; });
+
+  function idioma(l){
+    var d = l === "en" ? EN : ES;
+    document.documentElement.lang = l; document.title = T[l].titulo;
+    document.querySelectorAll("[data-i18n]").forEach(function(n){ var k = n.getAttribute("data-i18n"); if (d[k] != null) n.innerHTML = d[k]; });
+    document.querySelectorAll(".idioma button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(T[l].wa);
+    document.getElementById("wa-btn").href = url; document.getElementById("wa-flot").href = url;
+    /* Fecha dinámica del footer */
+    var hoy = new Date();
+    document.getElementById("anio").textContent = hoy.getFullYear();
+    var f = hoy.toLocaleDateString(T[l].locale, {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+    document.getElementById("fecha-hoy").textContent = f.charAt(0).toUpperCase() + f.slice(1);
+    try { localStorage.setItem("astrolabio-idioma", l); } catch(e){}
+  }
+  document.querySelectorAll(".idioma button").forEach(function(b){ b.addEventListener("click", function(){ idioma(b.getAttribute("data-lang")); }); });
+  var guardado = null; try { guardado = localStorage.getItem("astrolabio-idioma"); } catch(e){}
+  idioma(guardado || ((navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en"));
+})();
+</script>
+</body>
+</html>
